@@ -89,7 +89,7 @@ This is a read-only latest-result API, not a video stream or hardware-control AP
 ## Tests and benchmark
 
 ```bash
-pytest -q
+python -m pytest -q tests/
 python benchmark.py
 python calibrate_depth.py
 ```
