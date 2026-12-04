@@ -1,4 +1,3 @@
-
 import cv2
 
 from ultralytics import YOLO
@@ -12,7 +11,8 @@ class ObjectDetector:
         self,
         model_path,
         confidence=0.35,
-        image_size=640
+        image_size=640,
+        device=None,
     ):
 
         print("Loading YOLO model...")
@@ -21,6 +21,7 @@ class ObjectDetector:
 
         self.confidence = confidence
         self.image_size = image_size
+        self.device = device
 
         self.direction_detector = DirectionDetector()
 
@@ -28,17 +29,19 @@ class ObjectDetector:
 
         print("YOLO loaded successfully!")
         print("Classes:", len(self.model.names))
+        print("YOLO device:", self.device or "Ultralytics auto")
 
     def detect(self, frame):
 
         frame_height, frame_width = frame.shape[:2]
 
-        # Run YOLO + ByteTrack
+        # Run YOLO + ByteTrack on the requested device.
         result = self.tracker.track(
             model=self.model,
             frame=frame,
             confidence=self.confidence,
-            image_size=self.image_size
+            image_size=self.image_size,
+            device=self.device,
         )
 
         detections = []
@@ -66,33 +69,24 @@ class ObjectDetector:
                 track_ids
             ):
 
-                # Direction detection
                 direction = self.direction_detector.get_direction(
                     box,
                     frame_width
                 )
 
                 detection = {
-
                     "track_id": (
                         int(track_id)
                         if track_id is not None
                         else None
                     ),
-
                     "class_id": int(class_id),
-
                     "class_name": self.model.names[class_id],
-
-                    "confidence": round(
-                        float(confidence), 4
-                    ),
-
+                    "confidence": round(float(confidence), 4),
                     "bbox_xyxy": [
                         round(float(value), 2)
                         for value in box
                     ],
-
                     "direction": direction
                 }
 

@@ -13,7 +13,7 @@ from depth_estimation import DepthEstimator
 
 BASE_DIR = Path(__file__).resolve().parent
 
-MODEL_PATH = BASE_DIR / "yolo26n.pt"
+MODEL_PATH = next((p for p in (BASE_DIR / "models" / "yolo26n.pt", BASE_DIR / "yolo26n.pt") if p.is_file()), BASE_DIR / "models" / "yolo26n.pt")
 
 OUTPUT_DIR = BASE_DIR / "output"
 
