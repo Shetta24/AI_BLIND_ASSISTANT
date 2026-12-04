@@ -5,7 +5,8 @@ from depth_utils import estimate_object_depth
 
 def test_returns_median_from_central_box_region():
     depth = np.full((20, 20), 2.0, dtype=np.float32)
-    depth[8:12, 8:12] = 3.0
+    # bbox [2, 2, 18, 18] has a central 50% ROI of [6:14, 6:14].
+    depth[6:14, 6:14] = 3.0
 
     value = estimate_object_depth(depth, [2, 2, 18, 18])
 
