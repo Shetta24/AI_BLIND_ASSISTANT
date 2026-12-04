@@ -128,7 +128,7 @@ def main():
         confidence=args.confidence,
         image_size=args.image_size,
     )
-    depth_estimator = None if args.no_depth else DepthEstimator()
+    depth_estimator = None if args.no_depth else DepthEstimator(device=device)
     if depth_estimator is not None:
         print(f"Depth device: {depth_estimator.device}")
 
