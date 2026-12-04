@@ -127,6 +127,7 @@ def main():
         model_path=model_path,
         confidence=args.confidence,
         image_size=args.image_size,
+        device=device,
     )
     depth_estimator = None if args.no_depth else DepthEstimator(device=device)
     if depth_estimator is not None:
