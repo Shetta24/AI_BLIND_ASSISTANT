@@ -1,0 +1,32 @@
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# PyCharm settings
+.idea/
+
+# Temporary and log files
+*.log
+*.tmp
+
+# Video recordings
+*.avi
+*.mp4
+*.mov
+
+# Generated output files
+output/*
+!output/example_detection.json
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Jupyter temporary files
+.ipynb_checkpoints/
