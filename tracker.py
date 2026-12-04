@@ -1,4 +1,3 @@
-
 class ObjectTracker:
 
     def __init__(self, tracker_config="bytetrack.yaml"):
@@ -7,15 +6,27 @@ class ObjectTracker:
 
         print("ByteTrack initialized!")
 
-    def track(self, model, frame, confidence=0.35, image_size=640):
+    def track(
+        self,
+        model,
+        frame,
+        confidence=0.35,
+        image_size=640,
+        device=None,
+    ):
+        # Keep Ultralytics' automatic device selection unless the caller
+        # explicitly requests CPU or a CUDA device.
+        track_args = {
+            "source": frame,
+            "persist": True,
+            "tracker": self.tracker_config,
+            "conf": confidence,
+            "imgsz": image_size,
+            "verbose": False,
+        }
+        if device is not None:
+            track_args["device"] = device
 
-        results = model.track(
-            source=frame,
-            persist=True,
-            tracker=self.tracker_config,
-            conf=confidence,
-            imgsz=image_size,
-            verbose=False
-        )
+        results = model.track(**track_args)
 
         return results[0]
